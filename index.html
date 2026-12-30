@@ -552,6 +552,7 @@ body.py-mode .pypane{display:flex}
     </button>
 
     <div id="units"></div>
+    <button type="button" id="btn-wipe" style="display:block;margin:32px auto 8px;padding:10px 20px;font:inherit;font-size:14px;color:#B3261E;background:transparent;border:1.5px solid #B3261E;border-radius:10px;cursor:pointer"></button>
   </div>
 </main>
 
@@ -6227,6 +6228,12 @@ function renderHome() {
   });
 }
 
+/* Clears completed steps only; language, mats and layout settings stay. */
+$('btn-wipe').onclick = () => {
+  if (!confirm(L1('確定要清除所有學習進度嗎？清除後無法復原。', 'Reset all progress? This cannot be undone.'))) return;
+  progress = {}; saveProg(); renderHome();
+};
+
 /* ---------------------------------------------------------------- workspace */
 function openLesson(uid, lid) {
   unitId = uid; lessonId = lid; sandbox = false; stepIdx = 0;
@@ -6569,6 +6576,7 @@ function staticUI() {
   setPair('ms', UI.ms[0], UI.ms[1]);
   setPair('sb', UI.sandbox[0], UI.sandbox[1]);
   $('sb-desc').textContent = L1(UI.sandboxD[0], UI.sandboxD[1]);
+  $('btn-wipe').textContent = L1('清除學習進度', 'Reset progress');
   setPairText($('btn-home'), U('home'));
   setPairText($('btn-run'), U('run'));
   setPairText($('btn-reset'), U('reset'));
